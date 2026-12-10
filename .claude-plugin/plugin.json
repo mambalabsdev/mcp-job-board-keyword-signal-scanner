@@ -1,0 +1,49 @@
+{
+  "name": "mamba-job-board-scanner",
+  "displayName": "Job Board Keyword Signal Scanner",
+  "version": "1.3.1",
+  "description": "MCP server for Job Board Keyword Signal Scanner. Scans Greenhouse, Lever, Ashby, Workday, and Rippling for roles in any category via Apify. Clay-ready output.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/job-board-keyword-signal-scanner",
+  "repository": "https://github.com/mambalabsdev/mcp-job-board-keyword-signal-scanner",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "gtm",
+    "job-board",
+    "hiring",
+    "ats",
+    "apify",
+    "clay",
+    "lead-generation"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/job-board-keyword-signal-scanner",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-job-board-keyword-signal-scanner/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-job-board-scanner": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-job-board-keyword-signal-scanner@1.3.1"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
