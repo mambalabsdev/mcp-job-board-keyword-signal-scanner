@@ -212,7 +212,7 @@ server.registerTool(
   {
     title: "Scan Job Board Keywords",
     description:
-      "Scan a company's job board for roles in chosen categories across Greenhouse, Lever, Ashby, Workday, and Rippling. Pick from GTM, Engineering, Finance, Operations, Executive, or supply custom keywords. Returns a flat, Clay-ready JSON row of matched role counts and titles per category. Reads public data and writes nothing; requires an APIFY_TOKEN and consumes Apify credits per call.",
+      "Scan a company's job board for roles in chosen categories across Greenhouse, Lever, Ashby, Workday, and Rippling. Pick from GTM, Engineering, Finance, Operations, Executive, or supply custom keywords. Returns a flat, Clay-ready JSON row of matched role counts and titles per category, with the matched roles split by title seniority (matched_roles_by_seniority) and a count of leadership roles (matched_leadership_roles). Reads public data and writes nothing; requires an APIFY_TOKEN and consumes Apify credits per call.",
     annotations: {
       title: "Scan Job Board Keywords",
       readOnlyHint: false,

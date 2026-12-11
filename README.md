@@ -89,6 +89,8 @@ The tool returns the actor's flat JSON row for the scanned company, including ma
     "Engineering"
   ],
   "matched_role_count": 8,
+  "matched_leadership_roles": 1,
+  "matched_roles_by_seniority": "director:1,lead:3,senior:2,unstated:2",
   "signal_strength": "high",
   "top_matched_role": "Staff Engineer",
   "most_recent_posting_date": "2026-05-27",
