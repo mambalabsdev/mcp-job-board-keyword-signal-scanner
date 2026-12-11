@@ -6,6 +6,8 @@
 
 An MCP server that scans a company's job board for the roles you care about. It wraps the Mamba Labs Job Board Keyword Signal Scanner actor on Apify and returns a Clay-ready flat JSON row to any MCP client.
 
+![Job Board Keyword Signal Scanner output sample](docs/screenshots/job-board-keyword-signal-scanner.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
