@@ -141,3 +141,21 @@ test("max_charge_usd reaches the actor input only when set", async () => {
     }
   }
 });
+
+test("Custom forwards each multi-word keyword and an explicit false fallback", async () => {
+  const log = join(mkdtempSync(join(tmpdir(), "mcp-custom-")), "fetch.log");
+  const args = {
+    company_domain: "example.com",
+    role_categories: ["Custom"],
+    custom_keywords: ["quality assurance", "quality engineering"],
+    enable_fallback: false,
+  };
+  const [res] = await session(
+    [{ method: "tools/call", params: { name: "scan_job_board_keywords", arguments: args } }],
+    { env: { APIFY_TOKEN: "test-token" }, log },
+  );
+  assert.ok(!res.isError, JSON.stringify(res));
+  const body = readFileSync(log, "utf8").split("\n").find((line) => line.startsWith("BODY "));
+  assert.ok(body, "expected a request to the actor");
+  assert.deepEqual(JSON.parse(body.slice(5)), args);
+});

@@ -76,6 +76,28 @@ Every input the tool accepts, generated from the server's own tool list.
 | `previous_run_date` | string | no | ISO date of the previous run, e.g. 2026-03-15. Used for tracking changes over time. |
 | `max_charge_usd` | number | no | Optional spending cap for this call, in USD. The actor stops before any charge that would take the run past this amount and keeps every row already charged. |
 
+### Choose custom keywords
+
+A broad term like `quality` can turn up air quality consultants as well as QA
+engineers. To check the wording before a paid scan, try a
+[free title search](https://api.thejobsapi.com/v1/demo/jobs?title=quality&limit=10)
+in the daily US sample from The [Jobs API](https://thejobsapi.com/). The
+sample is independent of the company you plan to scan.
+
+For example, pass these arguments to `scan_job_board_keywords` to look for
+two specific phrases on the live board with the database fallback disabled:
+
+```json
+{
+  "company_domain": "example.com",
+  "role_categories": ["Custom"],
+  "custom_keywords": ["quality assurance", "quality engineering"],
+  "enable_fallback": false
+}
+```
+
+Replace `example.com` with the employer's domain before calling the tool.
+
 ## Output
 
 The tool returns the actor's flat JSON row for the scanned company, including matched role counts and titles per requested category, the ATS platform detected, and optional change tracking. See the Apify Store page for the full output schema.
